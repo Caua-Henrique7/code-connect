@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react'
+import { Link, type To } from 'react-router'
+import { cn } from '../../../lib/cn'
+
+type TextLinkVariant = 'underline' | 'accent'
+
+const variants: Record<TextLinkVariant, string> = {
+  underline: 'text-offwhite underline underline-offset-2 hover:text-accent',
+  accent: 'text-xl text-accent hover:underline',
+}
+
+export interface TextLinkProps {
+  to: To
+  variant?: TextLinkVariant
+  children: ReactNode
+  className?: string
+}
+
+export function TextLink({ to, variant = 'underline', children, className }: TextLinkProps) {
+  return (
+    <Link
+      to={to}
+      className={cn(
+        'inline-flex items-center gap-2 rounded outline-none focus-visible:ring-2 focus-visible:ring-accent',
+        variants[variant],
+        className,
+      )}
+    >
+      {children}
+    </Link>
+  )
+}

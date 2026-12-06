@@ -1,0 +1,46 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { authService } from '../../services/auth'
+import { LoginPage } from './LoginPage'
+
+const renderPage = () =>
+  render(
+    <MemoryRouter>
+      <LoginPage />
+    </MemoryRouter>,
+  )
+
+describe('LoginPage', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('renderiza título, banner, formulário, logins sociais e link de cadastro', () => {
+    renderPage()
+    expect(screen.getByRole('heading', { level: 1, name: 'Login' })).toBeInTheDocument()
+    expect(screen.getByText('Boas-vindas! Faça seu login.')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Mulher sorrindo/ })).toHaveAttribute('src', '/IMG_1%20-%20Mobile.png')
+    expect(screen.getByRole('button', { name: 'Github' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Gmail' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Crie seu cadastro!' })).toHaveAttribute('href', '/cadastro')
+  })
+
+  it('envia as credenciais para o serviço de auth', async () => {
+    const login = vi.spyOn(authService, 'login').mockResolvedValue({ user: { identifier: 'usuario123' } })
+    renderPage()
+    await userEvent.type(screen.getByLabelText('Email ou usuário'), 'usuario123')
+    await userEvent.type(screen.getByLabelText('Senha'), 'segredo')
+    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    expect(login).toHaveBeenCalledWith({ identifier: 'usuario123', password: 'segredo', remember: false })
+    expect(await screen.findByRole('status')).toHaveTextContent('usuario123')
+  })
+
+  it('aciona o login social com o provedor escolhido', async () => {
+    const social = vi.spyOn(authService, 'loginWithProvider').mockResolvedValue({ user: { identifier: 'github' } })
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Github' }))
+    expect(social).toHaveBeenCalledWith('github')
+  })
+})
