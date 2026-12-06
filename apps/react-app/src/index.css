@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #01080e;
+  --color-surface: #171d1f;
+  --color-accent: #81fe88;
+  --color-field: #888888;
+  --color-offwhite: #e1e1e1;
+  --color-muted: #bcbcbc;
+  --color-decor: #0b1a1f;
+  --color-danger: #ff8a80;
+
+  --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans text-offwhite antialiased;
+  }
+}
