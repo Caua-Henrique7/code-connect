@@ -11,6 +11,7 @@
     "build:react": "pnpm --filter react-app build",
     "build:next": "pnpm --filter next-app build",
     "build": "pnpm -r build",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
   }
 }
