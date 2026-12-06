@@ -1,0 +1,16 @@
+{
+  "name": "code-connect",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "react": "pnpm --filter react-app",
+    "next": "pnpm --filter next-app",
+    "dev:react": "pnpm --filter react-app dev",
+    "dev:next": "pnpm --filter next-app dev",
+    "dev": "pnpm --parallel -r dev",
+    "build:react": "pnpm --filter react-app build",
+    "build:next": "pnpm --filter next-app build",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint"
+  }
+}
