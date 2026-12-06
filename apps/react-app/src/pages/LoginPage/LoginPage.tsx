@@ -19,15 +19,28 @@ const socialProviders: SocialProvider<AuthProviderId>[] = [
 
 export function LoginPage() {
   const [status, setStatus] = useState<string | null>(null)
+  const [socialError, setSocialError] = useState<string | null>(null)
+  const [socialPending, setSocialPending] = useState(false)
 
   const handleSubmit = async (values: LoginFormValues) => {
+    setStatus(null)
+    setSocialError(null)
     const { user } = await authService.login(values)
     setStatus(`Login realizado como ${user.identifier}.`)
   }
 
   const handleSocial = async (provider: AuthProviderId) => {
-    const { user } = await authService.loginWithProvider(provider)
-    setStatus(`Login realizado com ${user.identifier}.`)
+    setStatus(null)
+    setSocialError(null)
+    setSocialPending(true)
+    try {
+      const { user } = await authService.loginWithProvider(provider)
+      setStatus(`Login realizado com ${user.identifier}.`)
+    } catch (error) {
+      setSocialError(error instanceof Error ? error.message : 'Não foi possível entrar com essa conta.')
+    } finally {
+      setSocialPending(false)
+    }
   }
 
   return (
@@ -40,7 +53,13 @@ export function LoginPage() {
 
         <LoginForm onSubmit={handleSubmit} />
 
-        <SocialLogin providers={socialProviders} onSelect={handleSocial} />
+        <SocialLogin providers={socialProviders} onSelect={handleSocial} disabled={socialPending} />
+
+        {socialError && (
+          <p role="alert" className="text-center text-sm text-danger">
+            {socialError}
+          </p>
+        )}
 
         {status && (
           <p role="status" className="text-center text-accent">

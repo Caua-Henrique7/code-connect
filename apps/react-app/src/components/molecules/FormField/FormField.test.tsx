@@ -16,4 +16,9 @@ describe('FormField', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(input).toHaveAccessibleDescription('Informe sua senha.')
   })
+
+  it('mescla o aria-describedby do chamador com o do erro', () => {
+    render(<FormField label="Senha" error="Informe sua senha." aria-describedby="dica" />)
+    expect(screen.getByLabelText('Senha').getAttribute('aria-describedby')).toMatch(/^dica .+-error$/)
+  })
 })

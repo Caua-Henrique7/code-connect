@@ -43,4 +43,25 @@ describe('LoginPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Github' }))
     expect(social).toHaveBeenCalledWith('github')
   })
+
+  it('mostra erro quando o login social falha e reabilita os botões', async () => {
+    vi.spyOn(authService, 'loginWithProvider').mockRejectedValue(new Error('Provedor indisponível.'))
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Github' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Provedor indisponível.')
+    expect(screen.getByRole('button', { name: 'Github' })).toBeEnabled()
+  })
+
+  it('desabilita os botões sociais durante o login', async () => {
+    let resolve!: () => void
+    vi.spyOn(authService, 'loginWithProvider').mockImplementation(
+      () => new Promise((r) => (resolve = () => r({ user: { identifier: 'github' } }))),
+    )
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Github' }))
+    expect(screen.getByRole('button', { name: 'Gmail' })).toBeDisabled()
+    resolve()
+    expect(await screen.findByRole('status')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Gmail' })).toBeEnabled()
+  })
 })

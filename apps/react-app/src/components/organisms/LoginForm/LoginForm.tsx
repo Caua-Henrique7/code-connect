@@ -33,6 +33,7 @@ export function LoginForm({ onSubmit, forgotPasswordTo = '/esqueci-senha' }: Log
 
   const update = <K extends keyof LoginFormValues>(key: K, value: LoginFormValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }))
+    setSubmitError(null)
     if (key in errors) setErrors((prev) => ({ ...prev, [key]: undefined }))
   }
 

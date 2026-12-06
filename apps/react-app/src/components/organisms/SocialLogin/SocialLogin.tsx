@@ -9,14 +9,16 @@ export interface SocialProvider<Id extends string = string> {
 
 export interface SocialLoginProps<Id extends string = string> {
   providers: SocialProvider<Id>[]
-  onSelect: (providerId: Id) => void
+  onSelect: (providerId: Id) => void | Promise<void>
   dividerText?: string
+  disabled?: boolean
 }
 
 export function SocialLogin<Id extends string>({
   providers,
   onSelect,
   dividerText = 'ou entre com outras contas',
+  disabled = false,
 }: SocialLoginProps<Id>) {
   return (
     <div className="flex flex-col gap-3">
@@ -28,6 +30,7 @@ export function SocialLogin<Id extends string>({
               label={provider.label}
               iconSrc={provider.iconSrc}
               onClick={() => onSelect(provider.id)}
+              disabled={disabled}
             />
           </li>
         ))}

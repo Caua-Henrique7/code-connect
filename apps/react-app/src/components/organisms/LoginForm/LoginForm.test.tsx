@@ -61,6 +61,17 @@ describe('LoginForm', () => {
     expect(screen.getByRole('button', { name: 'Login' })).toBeEnabled()
   })
 
+  it('limpa o erro de envio ao editar um campo', async () => {
+    const onSubmit = vi.fn().mockRejectedValue(new Error('Credenciais inválidas.'))
+    const { identifier, password, submit } = setup({ onSubmit })
+    await userEvent.type(identifier, 'usuario123')
+    await userEvent.type(password, 'errada')
+    await userEvent.click(submit)
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    await userEvent.type(password, 'x')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('desabilita o botão enquanto envia', async () => {
     let resolve!: () => void
     const onSubmit = vi.fn(() => new Promise<void>((r) => (resolve = r)))
