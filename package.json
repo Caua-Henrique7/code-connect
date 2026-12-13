@@ -5,13 +5,20 @@
   "scripts": {
     "react": "pnpm --filter react-app",
     "next": "pnpm --filter next-app",
+    "api": "pnpm --filter api",
     "dev:react": "pnpm --filter react-app dev",
     "dev:next": "pnpm --filter next-app dev",
+    "dev:api": "pnpm --filter api dev",
     "dev": "pnpm --parallel -r dev",
     "build:react": "pnpm --filter react-app build",
     "build:next": "pnpm --filter next-app build",
+    "build:api": "pnpm --filter api build",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "test:a11y": "pnpm -r test:a11y",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter api db:migrate"
   }
 }

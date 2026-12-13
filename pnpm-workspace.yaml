@@ -4,3 +4,7 @@ packages:
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  "@scarf/scarf": false
+  "@swc/core": false
+  # drizzle-kit: o binário do esbuild vem das optional dependencies.
+  esbuild: false

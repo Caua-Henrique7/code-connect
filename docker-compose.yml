@@ -1,0 +1,27 @@
+# Postgres da API (apps/api). Suba com `pnpm db:up` e aplique as migrations com `pnpm db:migrate`.
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: code-connect-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-code_connect}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-code_connect}
+      POSTGRES_DB: ${POSTGRES_DB:-code_connect}
+    ports:
+      # 5433 no host para não conflitar com um Postgres instalado localmente; só em localhost.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      # Volume nomeado: os dados sobrevivem a `docker compose down` e a reinícios.
+      # A partir do Postgres 18 o PGDATA fica em /var/lib/postgresql/18/docker; monta-se o diretório pai.
+      - postgres-data:/var/lib/postgresql
+      # Scripts executados só na primeira inicialização do volume (cria o banco dos testes e2e).
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
