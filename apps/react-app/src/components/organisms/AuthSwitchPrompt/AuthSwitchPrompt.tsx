@@ -1,18 +1,28 @@
+import { cn } from '../../../lib/cn'
 import { Icon, type IconName } from '../../atoms/Icon'
 import { Text } from '../../atoms/Text'
 import { TextLink } from '../../atoms/TextLink'
+
+type AuthSwitchPromptAlign = 'center' | 'start'
+
+const layouts: Record<AuthSwitchPromptAlign, string> = {
+  center: 'flex-col items-center gap-2 text-center',
+  start: 'flex-col items-start md:flex-row md:items-center md:gap-2',
+}
 
 export interface AuthSwitchPromptProps {
   question: string
   linkLabel: string
   to: string
   icon?: IconName
+  /** `center`: pergunta acima do link, centralizado (Login). `start`: alinhado à esquerda, em linha no desktop (Cadastro). */
+  align?: AuthSwitchPromptAlign
 }
 
-export function AuthSwitchPrompt({ question, linkLabel, to, icon = 'clipboard' }: AuthSwitchPromptProps) {
+export function AuthSwitchPrompt({ question, linkLabel, to, icon = 'clipboard', align = 'center' }: AuthSwitchPromptProps) {
   return (
-    <div className="flex flex-col items-center gap-3 text-center">
-      <Text>{question}</Text>
+    <div className={cn('flex', layouts[align])}>
+      <Text variant={align === 'start' ? 'paragraph' : 'body'}>{question}</Text>
       <TextLink to={to} variant="accent">
         {linkLabel}
         <Icon name={icon} className="size-6" />

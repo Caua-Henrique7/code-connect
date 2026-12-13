@@ -8,7 +8,7 @@ export function AuthBanner({ src, alt }: AuthBannerProps) {
     <img
       src={src}
       alt={alt}
-      className="h-64 w-full object-cover object-top sm:h-80 md:h-full md:max-h-[640px] md:object-center"
+      className="h-90 w-full object-cover md:h-full md:max-h-170"
     />
   )
 }

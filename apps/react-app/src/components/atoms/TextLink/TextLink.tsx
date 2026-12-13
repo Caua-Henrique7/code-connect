@@ -5,8 +5,8 @@ import { cn } from '../../../lib/cn'
 type TextLinkVariant = 'underline' | 'accent'
 
 const variants: Record<TextLinkVariant, string> = {
-  underline: 'text-offwhite underline underline-offset-2 hover:text-accent',
-  accent: 'text-xl text-accent hover:underline',
+  underline: 'gap-2 text-base text-offwhite underline underline-offset-2 hover:text-accent',
+  accent: 'gap-3 text-lg text-accent hover:underline',
 }
 
 export interface TextLinkProps {
@@ -21,7 +21,7 @@ export function TextLink({ to, variant = 'underline', children, className }: Tex
     <Link
       to={to}
       className={cn(
-        'inline-flex items-center gap-2 rounded outline-none focus-visible:ring-2 focus-visible:ring-accent',
+        'inline-flex items-center rounded outline-none focus-visible:ring-2 focus-visible:ring-accent',
         variants[variant],
         className,
       )}

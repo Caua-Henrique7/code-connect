@@ -95,7 +95,7 @@ export function LoginForm({ onSubmit, forgotPasswordTo = '/esqueci-senha' }: Log
       <Button
         type="submit"
         disabled={submitting}
-        className="mt-6"
+        className="mt-4"
         icon={<Icon name="arrow-right" />}
       >
         {submitting ? 'Entrando...' : 'Login'}

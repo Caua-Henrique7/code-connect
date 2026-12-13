@@ -21,9 +21,9 @@ export function SocialLogin<Id extends string>({
   disabled = false,
 }: SocialLoginProps<Id>) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <DividerWithText>{dividerText}</DividerWithText>
-      <ul className="flex justify-center gap-6">
+      <ul className="flex items-center justify-center gap-6">
         {providers.map((provider) => (
           <li key={provider.id}>
             <SocialButton
