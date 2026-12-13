@@ -10,7 +10,7 @@ export function Input({ invalid = false, className, ...props }: InputProps) {
     <input
       aria-invalid={invalid || undefined}
       className={cn(
-        'w-full rounded bg-field px-4 py-2.5 text-base text-ink outline-none placeholder:text-ink/70',
+        'w-full rounded bg-field px-4 py-2 text-base text-ink outline-none placeholder:text-surface',
         'focus-visible:ring-2',
         invalid ? 'ring-2 ring-danger focus-visible:ring-danger' : 'focus-visible:ring-accent',
         className,

@@ -24,4 +24,16 @@ describe('AuthSwitchPrompt', () => {
     expect(screen.getByRole('link', { name: 'Faça seu login!' })).toHaveAttribute('href', '/login')
     expect(container.querySelector('[data-icon="arrow-right"]')).toBeInTheDocument()
   })
+
+  it('alinha à esquerda com a variante start', () => {
+    const { container } = renderPrompt({ align: 'start', icon: 'login' })
+    expect(container.firstElementChild).toHaveClass('items-start', 'md:flex-row')
+    expect(screen.getByText('Ainda não tem conta?')).toHaveClass('text-lg')
+    expect(container.querySelector('[data-icon="login"]')).toBeInTheDocument()
+  })
+
+  it('centraliza por padrão', () => {
+    const { container } = renderPrompt()
+    expect(container.firstElementChild).toHaveClass('items-center', 'text-center')
+  })
 })

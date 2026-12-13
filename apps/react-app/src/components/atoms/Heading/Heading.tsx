@@ -4,7 +4,7 @@ import { cn } from '../../../lib/cn'
 type HeadingLevel = 1 | 2 | 3
 
 const sizes: Record<HeadingLevel, string> = {
-  1: 'text-3xl md:text-4xl',
+  1: 'text-2xl leading-normal md:text-3xl',
   2: 'text-2xl md:text-3xl',
   3: 'text-xl',
 }

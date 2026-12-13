@@ -7,11 +7,11 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
 
 export function Checkbox({ label, className, ...props }: CheckboxProps) {
   return (
-    <label className={cn('inline-flex cursor-pointer items-center gap-2 text-muted has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60', className)}>
+    <label className={cn('inline-flex cursor-pointer items-center gap-2 text-base text-field has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60', className)}>
       <span className="relative inline-flex size-6 shrink-0">
         <input
           type="checkbox"
-          className="peer size-6 cursor-pointer appearance-none rounded border-2 border-accent bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+          className="peer size-6 cursor-pointer appearance-none rounded border-2 border-field bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           {...props}
         />
         <svg

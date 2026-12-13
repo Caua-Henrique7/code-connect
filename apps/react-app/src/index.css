@@ -1,11 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #01080e;
-  --color-surface: #171d1f;
-  --color-accent: #81fe88;
-  --color-field: #888888;
-  --color-offwhite: #e1e1e1;
+  /* Paleta do Figma (nome do estilo no comentário) */
+  --color-ink: #00090e; /* Grafite */
+  --color-surface: #171d1f; /* Cinza Escuro */
+  --color-field: #888888; /* Cinza médio */
+  --color-offwhite: #e1e1e1; /* Offwhite */
+  --color-accent: #81fe88; /* Verde destaque */
+  --color-petrol: #132e35; /* Verde petróleo */
+
+  /* Cores de apoio, sem estilo nomeado no Figma */
   --color-muted: #bcbcbc;
   --color-decor: #0b1a1f;
   --color-danger: #ff8a80;

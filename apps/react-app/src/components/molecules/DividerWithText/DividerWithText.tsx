@@ -7,9 +7,9 @@ export interface DividerWithTextProps {
 export function DividerWithText({ children }: DividerWithTextProps) {
   return (
     <div className="flex items-center gap-4 text-offwhite">
-      <span aria-hidden="true" className="h-px flex-1 bg-offwhite/70" />
+      <span aria-hidden="true" className="h-px flex-1 bg-offwhite" />
       <span className="text-base">{children}</span>
-      <span aria-hidden="true" className="h-px flex-1 bg-offwhite/70" />
+      <span aria-hidden="true" className="h-px flex-1 bg-offwhite" />
     </div>
   )
 }

@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 
-type TextVariant = 'lead' | 'body' | 'caption'
+type TextVariant = 'lead' | 'paragraph' | 'body' | 'caption'
 
 const variants: Record<TextVariant, string> = {
-  lead: 'text-xl md:text-2xl text-offwhite',
+  lead: 'text-xl leading-normal text-offwhite',
+  paragraph: 'text-lg text-offwhite',
   body: 'text-base text-offwhite',
   caption: 'text-sm text-muted',
 }
