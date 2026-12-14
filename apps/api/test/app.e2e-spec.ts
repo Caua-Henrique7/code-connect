@@ -1,4 +1,4 @@
-import type { INestApplication } from '@nestjs/common'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -11,12 +11,12 @@ import { users } from '../src/database/schema'
 const ana = { name: 'Ana Souza', email: 'ana@email.com', password: 'segredo123' }
 
 describe('API de autenticação (e2e)', () => {
-  let app: INestApplication
+  let app: NestExpressApplication
   let db: Database
 
   const startApp = async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile()
-    app = configureApp(moduleRef.createNestApplication())
+    app = configureApp(moduleRef.createNestApplication<NestExpressApplication>())
     await app.init()
     db = app.get<Database>(DATABASE)
   }
