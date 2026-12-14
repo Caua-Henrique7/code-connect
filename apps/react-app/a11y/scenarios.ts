@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test'
-import { mockAuthApi } from './mockApi'
+import { mockAuthApi, mockPostsApi, mockProfileError, signIn } from './mockApi'
 
 export interface Scenario {
   name: string
@@ -17,6 +17,78 @@ async function submitSignup(page: Page) {
 
 export const scenarios: Scenario[] = [
   {
+    name: 'feed: sem login',
+    open: async (page) => {
+      await mockPostsApi(page)
+      await page.goto('/feed')
+      await expect(page.getByRole('article')).toHaveCount(2)
+    },
+  },
+  {
+    name: 'feed: logado, com filtro',
+    open: async (page) => {
+      await mockAuthApi(page)
+      await mockPostsApi(page)
+      await signIn(page)
+      await page.goto('/feed?tags=react')
+      await expect(page.getByRole('article')).toHaveCount(2)
+    },
+  },
+  {
+    name: 'feed: sem resultados',
+    open: async (page) => {
+      await mockPostsApi(page)
+      await page.goto('/feed?q=nada')
+      await expect(page.getByText('Nenhum post encontrado.')).toBeVisible()
+    },
+  },
+  {
+    name: 'post: sem login',
+    open: async (page) => {
+      await mockPostsApi(page)
+      await page.goto('/posts/1')
+      await expect(page.getByRole('link', { name: 'Entre para comentar' })).toBeVisible()
+    },
+  },
+  {
+    name: 'post: logado, com respostas abertas',
+    open: async (page) => {
+      await mockAuthApi(page)
+      await mockPostsApi(page)
+      await signIn(page)
+      await page.goto('/posts/1')
+      await page.getByRole('button', { name: 'Ver respostas' }).click()
+      await page.getByRole('button', { name: 'Responder Márcia Alves' }).click()
+      await expect(page.getByRole('textbox', { name: 'Resposta para Márcia Alves' })).toBeVisible()
+    },
+  },
+  {
+    name: 'publicar: inicial',
+    open: async (page) => {
+      await mockAuthApi(page)
+      await signIn(page)
+      await page.goto('/publicar')
+      await expect(page.getByRole('heading', { name: 'Novo projeto' })).toBeVisible()
+    },
+  },
+  {
+    name: 'publicar: erros de validação',
+    open: async (page) => {
+      await mockAuthApi(page)
+      await signIn(page)
+      await page.goto('/publicar')
+      await page.getByRole('button', { name: 'Publicar', exact: true }).click()
+      await expect(page.getByText('Informe o nome do projeto.')).toBeVisible()
+    },
+  },
+  {
+    name: 'sobre',
+    open: async (page) => {
+      await page.goto('/sobre')
+      await expect(page.getByRole('heading', { name: 'Sobre nós' })).toBeVisible()
+    },
+  },
+  {
     name: 'login: inicial',
     open: async (page) => {
       await page.goto('/login')
@@ -31,14 +103,14 @@ export const scenarios: Scenario[] = [
     },
   },
   {
-    name: 'login: sucesso',
+    name: 'login: sucesso (abre o perfil)',
     open: async (page) => {
       await mockAuthApi(page)
       await page.goto('/login')
       await page.getByLabel('Email ou usuário').fill('usuario123')
       await page.getByLabel('Senha').fill('segredo')
       await submitLogin(page)
-      await expect(page.getByRole('status')).toContainText('Login realizado')
+      await expect(page.getByRole('heading', { name: 'Olá, Maria!' })).toBeVisible()
     },
   },
   {
@@ -65,7 +137,7 @@ export const scenarios: Scenario[] = [
     },
   },
   {
-    name: 'cadastro: sucesso',
+    name: 'cadastro: sucesso (abre o perfil)',
     open: async (page) => {
       await mockAuthApi(page)
       await page.goto('/cadastro')
@@ -73,7 +145,25 @@ export const scenarios: Scenario[] = [
       await page.getByLabel('Email').fill('maria@exemplo.com')
       await page.getByLabel('Senha').fill('segredo')
       await submitSignup(page)
-      await expect(page.getByRole('status')).toContainText('Cadastro realizado')
+      await expect(page.getByRole('heading', { name: 'Olá, Maria!' })).toBeVisible()
+    },
+  },
+  {
+    name: 'perfil: dados do usuário',
+    open: async (page) => {
+      await mockAuthApi(page)
+      await signIn(page)
+      await page.goto('/perfil')
+      await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible()
+    },
+  },
+  {
+    name: 'perfil: erro da API',
+    open: async (page) => {
+      await mockProfileError(page)
+      await signIn(page)
+      await page.goto('/perfil')
+      await expect(page.getByRole('alert')).toContainText('Não foi possível carregar seus dados.')
     },
   },
 ]

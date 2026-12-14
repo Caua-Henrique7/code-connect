@@ -1,14 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { authService } from '../../services/auth'
 import { SignupPage } from './SignupPage'
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
-      <SignupPage />
+    <MemoryRouter initialEntries={['/cadastro']}>
+      <Routes>
+        <Route path="/cadastro" element={<SignupPage />} />
+        <Route path="/perfil" element={<h1>Página de perfil</h1>} />
+      </Routes>
     </MemoryRouter>,
   )
 
@@ -30,7 +33,7 @@ describe('SignupPage', () => {
     expect(container.querySelector('[data-icon="login"]')).toBeInTheDocument()
   })
 
-  it('envia os dados para o serviço de cadastro', async () => {
+  it('envia os dados para o serviço de cadastro e abre o perfil', async () => {
     const register = vi.spyOn(authService, 'register').mockResolvedValue({ user: { identifier: 'Ana Souza' } })
     renderPage()
     await userEvent.type(screen.getByLabelText('Nome'), 'Ana Souza')
@@ -38,7 +41,7 @@ describe('SignupPage', () => {
     await userEvent.type(screen.getByLabelText('Senha'), 'segredo')
     await userEvent.click(screen.getByRole('button', { name: 'Cadastrar' }))
     expect(register).toHaveBeenCalledWith({ name: 'Ana Souza', email: 'ana@email.com', password: 'segredo', remember: false })
-    expect(await screen.findByRole('status')).toHaveTextContent('Ana Souza')
+    expect(await screen.findByRole('heading', { name: 'Página de perfil' })).toBeInTheDocument()
   })
 
   it('aciona o cadastro social com o provedor escolhido', async () => {

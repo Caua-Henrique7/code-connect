@@ -1,14 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { authService } from '../../services/auth'
 import { LoginPage } from './LoginPage'
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
-      <LoginPage />
+    <MemoryRouter initialEntries={['/login']}>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/perfil" element={<h1>Página de perfil</h1>} />
+      </Routes>
     </MemoryRouter>,
   )
 
@@ -27,14 +30,14 @@ describe('LoginPage', () => {
     expect(screen.getByRole('link', { name: 'Crie seu cadastro!' })).toHaveAttribute('href', '/cadastro')
   })
 
-  it('envia as credenciais para o serviço de auth', async () => {
+  it('envia as credenciais para o serviço de auth e abre o perfil', async () => {
     const login = vi.spyOn(authService, 'login').mockResolvedValue({ user: { identifier: 'usuario123' } })
     renderPage()
     await userEvent.type(screen.getByLabelText('Email ou usuário'), 'usuario123')
     await userEvent.type(screen.getByLabelText('Senha'), 'segredo')
     await userEvent.click(screen.getByRole('button', { name: 'Login' }))
     expect(login).toHaveBeenCalledWith({ identifier: 'usuario123', password: 'segredo', remember: false })
-    expect(await screen.findByRole('status')).toHaveTextContent('usuario123')
+    expect(await screen.findByRole('heading', { name: 'Página de perfil' })).toBeInTheDocument()
   })
 
   it('aciona o login social com o provedor escolhido', async () => {

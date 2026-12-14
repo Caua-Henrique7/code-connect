@@ -2,7 +2,7 @@ import axios from 'axios'
 import { tokenStore } from './tokenStore'
 
 /** Em desenvolvimento, o Vite encaminha `/api` para a API (veja `vite.config.ts`). */
-const API_URL: string = import.meta.env.VITE_API_URL ?? '/api'
+export const API_URL: string = import.meta.env.VITE_API_URL ?? '/api'
 
 export const GENERIC_ERROR = 'Não foi possível falar com o servidor. Tente novamente.'
 

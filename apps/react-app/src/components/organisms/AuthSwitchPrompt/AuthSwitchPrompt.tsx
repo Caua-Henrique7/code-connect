@@ -14,16 +14,18 @@ export interface AuthSwitchPromptProps {
   question: string
   linkLabel: string
   to: string
+  /** Repassado ao link, para não perder a tela de onde a pessoa veio. */
+  state?: unknown
   icon?: IconName
   /** `center`: pergunta acima do link, centralizado (Login). `start`: alinhado à esquerda, em linha no desktop (Cadastro). */
   align?: AuthSwitchPromptAlign
 }
 
-export function AuthSwitchPrompt({ question, linkLabel, to, icon = 'clipboard', align = 'center' }: AuthSwitchPromptProps) {
+export function AuthSwitchPrompt({ question, linkLabel, to, state, icon = 'clipboard', align = 'center' }: AuthSwitchPromptProps) {
   return (
     <div className={cn('flex', layouts[align])}>
       <Text variant={align === 'start' ? 'paragraph' : 'body'}>{question}</Text>
-      <TextLink to={to} variant="accent">
+      <TextLink to={to} state={state} variant="accent">
         {linkLabel}
         <Icon name={icon} className="size-6" />
       </TextLink>
