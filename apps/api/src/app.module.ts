@@ -5,6 +5,7 @@ import { AuthConfigModule } from './auth/auth-config.module'
 import { AUTH_CONFIG, type AuthConfig } from './auth/auth.config'
 import { AuthModule } from './auth/auth.module'
 import { DatabaseModule } from './database/database.module'
+import { PostsModule } from './posts/posts.module'
 import { UsersModule } from './users/users.module'
 
 @Module({
@@ -21,6 +22,7 @@ import { UsersModule } from './users/users.module'
     }),
     UsersModule,
     AuthModule,
+    PostsModule,
   ],
 })
 export class AppModule {}

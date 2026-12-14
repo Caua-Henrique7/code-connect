@@ -8,6 +8,13 @@
       "when": 1797127526948,
       "tag": "0000_create_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797211558026,
+      "tag": "0001_create_posts_likes_comments",
+      "breakpoints": true
     }
   ]
 }

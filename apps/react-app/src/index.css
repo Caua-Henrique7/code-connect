@@ -18,6 +18,11 @@
 }
 
 @layer base {
+  /* Em telas menores há uma barra de menu fixa no rodapé: a rolagem até o foco não pode deixá-lo atrás dela. */
+  html {
+    @apply scroll-pb-24 lg:scroll-pb-0;
+  }
+
   html,
   body,
   #root {

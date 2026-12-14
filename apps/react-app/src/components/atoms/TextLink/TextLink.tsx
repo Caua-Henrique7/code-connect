@@ -11,15 +11,17 @@ const variants: Record<TextLinkVariant, string> = {
 
 export interface TextLinkProps {
   to: To
+  state?: unknown
   variant?: TextLinkVariant
   children: ReactNode
   className?: string
 }
 
-export function TextLink({ to, variant = 'underline', children, className }: TextLinkProps) {
+export function TextLink({ to, state, variant = 'underline', children, className }: TextLinkProps) {
   return (
     <Link
       to={to}
+      state={state}
       className={cn(
         'inline-flex items-center rounded outline-none focus-visible:ring-2 focus-visible:ring-accent',
         variants[variant],

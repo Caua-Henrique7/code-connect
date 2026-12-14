@@ -9,6 +9,8 @@ import { scenarios } from './scenarios'
 const routes = [
   { path: '/login', title: /login/i },
   { path: '/cadastro', title: /cadastro/i },
+  { path: '/feed', title: /feed/i },
+  { path: '/sobre', title: /sobre/i },
 ]
 
 /** Elementos visíveis que passam das bordas laterais da tela (conteúdo cortado ou com rolagem). */
@@ -17,7 +19,8 @@ function overflowingElements(page: Page) {
     const width = document.documentElement.clientWidth
     return [...document.querySelectorAll<HTMLElement>('main, main *')]
       .filter((el) => {
-        if (el.closest('[aria-hidden="true"]')) return false
+        // `sr-only` é texto só para leitor de tela: fica recortado de propósito.
+        if (el.closest('[aria-hidden="true"], .sr-only')) return false
         const rect = el.getBoundingClientRect()
         const outOfViewport = rect.width > 0 && (rect.left < -1 || rect.right > width + 1)
         const clippedText = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1 && el.matches('p, a, button, label, span, h1')
@@ -32,7 +35,9 @@ async function tabThrough(page: Page) {
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' })
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
 
-  const total = await page.locator('a[href], button:enabled, input:enabled').count()
+  const total = await page
+    .locator('a[href]:visible, button:enabled:visible, input:enabled:visible, textarea:enabled:visible, pre[tabindex="0"]:visible')
+    .count()
   const stops: { element: string; indicator: boolean }[] = []
 
   // Recarrega o ponto de partida da navegação sequencial no topo do documento.
@@ -52,8 +57,10 @@ async function tabThrough(page: Page) {
         el.blur()
         const blurred = snapshot()
         el.focus({ focusVisible: true } as FocusOptions)
-        const name = el.getAttribute('name') ?? el.textContent?.trim() ?? ''
-        return { element: `${el.tagName.toLowerCase()} "${name}"`, indicator: focused !== blurred }
+        // Vários cartões têm botões com o mesmo texto: o número distingue um elemento do outro.
+        el.dataset.tabStop ??= String(document.querySelectorAll('[data-tab-stop]').length)
+        const name = el.getAttribute('name') ?? el.getAttribute('aria-label') ?? el.textContent?.trim() ?? ''
+        return { element: `${el.tagName.toLowerCase()} #${el.dataset.tabStop} "${name}"`, indicator: focused !== blurred }
       }),
     )
   }
@@ -145,9 +152,7 @@ for (const { path, submit, fields } of successfulSubmits) {
     await page.goto(path)
     for (const [label, value] of Object.entries(fields)) await page.getByLabel(label).fill(value)
     await page.getByRole('button', { name: submit }).press('Enter')
-    await expect(page.getByRole('status')).toContainText('realizado')
-
-    const focused = await page.evaluate(() => document.activeElement?.tagName.toLowerCase())
-    expect(focused, 'o foco voltou para o <body>').not.toBe('body')
+    // O envio abre o perfil; o foco deve ir para o título da nova tela, e não se perder no <body>.
+    await expect(page.getByRole('heading', { level: 1, name: 'Olá, Maria!' })).toBeFocused()
   })
 }
